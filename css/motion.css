@@ -1,0 +1,59 @@
+/* ===== 動きの演出 ===== */
+.hero.motion-1 { background-image: url("../images/hero-motion-1.svg"); }
+.hero.motion-2 { background-image: url("../images/hero-motion-2.svg"); }
+@media (prefers-reduced-motion: reduce) {
+  .hero.motion-1, .hero.motion-2 { background-image: url("../images/hero.svg"); }
+}
+
+/* ローディング */
+.loader { position: fixed; inset: 0; z-index: 1000; background: #f7f5f0; display: flex; align-items: center; justify-content: center; transition: opacity .6s ease, visibility .6s; }
+.loader.is-done { opacity: 0; visibility: hidden; }
+.loader-stage { position: relative; width: 260px; height: 120px; }
+.loader-ground { position: absolute; left: 0; right: 0; bottom: 26px; height: 1px; background: linear-gradient(90deg, transparent, #b08d57 20%, #b08d57 80%, transparent); }
+.loader-name { position: absolute; left: 0; right: 0; bottom: -8px; margin: 0; line-height: 1; text-align: center; font-family: var(--latin); color: var(--navy); letter-spacing: .3em; font-size: 15px; }
+
+/* 案A: 小鳥が歩く（動きは js/motion.js で作る） */
+.loader-stage.is-bird { width: var(--stage-w, 260px); height: calc(var(--bird-size, 56px) + 70px); }
+.loader-stage.is-bird .loader-name { bottom: auto; top: calc(100% - 14px); font-size: var(--name-size, 32px); }
+.bird { position: absolute; bottom: 26px; left: 0; width: var(--bird-size, 56px); height: var(--bird-size, 56px); will-change: transform; }
+.bird .body { animation: bob var(--step, .28s) ease-in-out infinite alternate; transform-origin: 23px 40px; }
+.bird .leg-a { animation: step var(--step, .28s) ease-in-out infinite alternate; transform-origin: 22px 36px; }
+.bird .leg-b { animation: step var(--step, .28s) ease-in-out infinite alternate-reverse; transform-origin: 26px 36px; }
+.bird.is-hop .leg-a, .bird.is-hop .leg-b { animation: none; }
+.bird.is-still .body, .bird.is-still .leg-a, .bird.is-still .leg-b { animation-play-state: paused; }
+@keyframes bob { to { transform: translateY(-2px) rotate(-3deg); } }
+@keyframes step { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+.print { position: absolute; bottom: 19px; width: var(--print-size, 8px); height: var(--print-size, 8px); opacity: 0; animation: print-in 2.6s ease forwards; }
+.print svg { display: block; width: 100%; height: 100%; transform: rotate(90deg); }
+@keyframes print-in { 0% { opacity: 0; } 10% { opacity: .7; } 70% { opacity: .5; } 100% { opacity: .15; } }
+
+/* 小鳥の調整パネル */
+.demo-panel .tune { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+.demo-panel label { display: grid; grid-template-columns: 7.5em 1fr 3.5em; align-items: center; gap: 6px; margin-bottom: 4px; }
+.demo-panel input[type=range] { width: 130px; accent-color: #b08d57; }
+.demo-panel .val { text-align: right; font-variant-numeric: tabular-nums; }
+.demo-panel .keep { display: flex; gap: 6px; grid-template-columns: none; }
+.demo-panel .code { margin-top: 6px; color: var(--muted); font-size: 11px; }
+/* 案B: ロゴを金の線で描く */
+.logo-draw { width: 260px; height: 110px; }
+.logo-draw text { font-family: var(--latin); font-size: 74px; font-weight: 500; fill: transparent; stroke: #b08d57; stroke-width: 1.1; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw-text 1.6s ease forwards, fill-in .6s ease 1.3s forwards; }
+.logo-draw .sub { font-family: var(--serif); font-size: 15px; letter-spacing: .3em; stroke: none; fill: var(--navy); opacity: 0; animation: fade-in .6s ease .9s forwards; stroke-dasharray: none; }
+.logo-draw line { stroke: #b08d57; stroke-width: 1; stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw-text 1.2s ease .4s forwards; }
+@keyframes draw-text { to { stroke-dashoffset: 0; } }
+@keyframes fill-in { to { fill: var(--navy); stroke-width: 0; } }
+@keyframes fade-in { to { opacity: 1; } }
+
+/* カーソルの足跡 */
+.trail { position: fixed; pointer-events: none; z-index: 900; width: 14px; height: 14px; margin: -7px 0 0 -7px; animation: trail-fade 1.4s ease-out forwards; }
+.trail.spark { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: radial-gradient(circle, #f3dfb0 0, #c9a96e 45%, rgba(201,169,110,0) 70%); animation: spark-fade 1s ease-out forwards; }
+@keyframes trail-fade { 0% { opacity: .75; } 100% { opacity: 0; } }
+@keyframes spark-fade { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: translateY(14px) scale(.3); } }
+
+@media (prefers-reduced-motion: reduce) { .loader, .trail { display: none !important; } }
+
+/* プレビュー用の切り替えパネル（本番では消す） */
+.demo-panel { position: fixed; right: 12px; bottom: 12px; z-index: 1100; background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 24px rgba(31,42,68,.12); padding: 12px 14px; font-size: 12px; max-height: calc(100vh - 24px); overflow-y: auto; line-height: 1.6; color: var(--navy); }
+.demo-panel p { margin: 0 0 4px; font-weight: 500; }
+.demo-panel .row { margin-bottom: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+.demo-panel button { font: inherit; border: 1px solid var(--gold); background: #fff; color: var(--navy); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.demo-panel button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
