@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>お問い合わせ｜株式会社Feel</title>
-<meta name="description" content="株式会社Feelの公式サイトです。">
+<meta name="description" content="株式会社Feelへのお問い合わせは、お電話またはメールにて承っております。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="株式会社Feel">
+<meta property="og:title" content="お問い合わせ｜株式会社Feel">
+<meta property="og:description" content="株式会社Feelへのお問い合わせは、お電話またはメールにて承っております。">
+<meta name="theme-color" content="#1f2a44">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
@@ -12,36 +18,49 @@
 <link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
+<a class="skip" href="#main">本文へ移動</a>
 <header class="site-header">
   <div class="inner header-inner">
     <a class="logo" href="index.html"><span class="logo-sub">株式会社</span><span class="logo-main">Feel</span></a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label for="nav-toggle" class="nav-button" aria-label="メニュー"><span></span></label>
+    <label for="nav-toggle" class="nav-button" aria-label="メニューを開く"><span></span></label>
     <nav class="global-nav" aria-label="メインメニュー"><ul><li><a href="company.html">会社概要</a></li><li><a href="business.html">事業内容</a></li><li><a href="access.html">アクセス</a></li><li><a href="contact.html" aria-current="page">お問い合わせ</a></li></ul></nav>
   </div>
 </header>
-<main>
+<main id="main">
 <section class="page-head"><div class="inner"><p class="en">Contact</p><h1>お問い合わせ</h1></div></section>
+<nav class="breadcrumb" aria-label="現在位置"><ol class="inner"><li><a href="index.html">トップ</a></li><li aria-current="page">お問い合わせ</li></ol></nav>
 <section class="section"><div class="inner narrow">
-  <p class="lead center">当社へのお問い合わせは、お電話またはメールにて承っております。</p>
+  <p class="lead center reveal">当社へのお問い合わせは、お電話またはメールにて承っております。<br class="pc">お気軽にご連絡ください。</p>
   <div class="contact-box">
-  <div class="contact-item"><p class="label">Tel</p><p class="value"><a href="tel:07093816964">070-9381-6964</a></p></div>
-  <div class="contact-item"><p class="label">Mail</p><p class="value mail"><a href="mailto:m.shimodaira.feel@gmail.com">m.shimodaira.feel@gmail.com</a></p></div>
-</div>
-<p class="note">受付時間　9:00〜17:00（土曜・日曜・祝日を除く）</p>
+    <div class="contact-item reveal"><div class="c-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6l7 9-4 5c2 5 6 9 11 11l5-4 9 7-4 7C22 41 7 26 7 10z"/></svg></div><p class="label">Tel</p><p class="value"><a href="tel:07093816964">070-9381-6964</a></p><p class="sub">受付 9:00〜17:00（土日祝を除く）</p></div>
+    <div class="contact-item reveal"><div class="c-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="2"/><path d="M6 13l18 13 18-13"/></svg></div><p class="label">Mail</p><p class="value mail"><a href="mailto:m.shimodaira.feel@gmail.com">m.shimodaira.feel@gmail.com</a></p><p class="sub">24時間受付・順次ご返信いたします</p></div>
+  </div>
+  <div class="notice reveal">
+    <h2>お問い合わせの際のお願い</h2>
+    <ul class="dot-list">
+      <li>メールでお問い合わせの際は、お名前・ご連絡先・ご用件をご記入ください。</li>
+      <li>土曜・日曜・祝日、年末年始にいただいたメールは、翌営業日以降のご返信となります。</li>
+      <li>内容によっては、ご返信までにお時間をいただく場合や、お答えいたしかねる場合がございます。</li>
+      <li>当社は、金融商品の勧誘・販売や投資に関する助言は行っておりません。あらかじめご了承ください。</li>
+      <li>お預かりした個人情報は、<a href="privacy.html">個人情報保護方針</a>にもとづき適切に取り扱います。</li>
+    </ul>
+  </div>
 </div></section>
 </main>
 <footer class="site-footer">
   <div class="inner footer-inner">
-    <div>
-      <p class="footer-name">株式会社Feel</p>
+    <div class="footer-info">
+      <p class="footer-name"><span>株式会社</span>Feel</p>
       <p>〒190-0021 東京都立川市羽衣町1-13-20</p>
-      <p>TEL 070-9381-6964 ／ 9:00〜17:00（土日祝休）</p>
+      <p>TEL <a href="tel:07093816964">070-9381-6964</a>　受付 9:00〜17:00（土日祝を除く）</p>
     </div>
-    <nav aria-label="フッターメニュー"><ul class="footer-nav"><li><a href="index.html">トップ</a></li><li><a href="company.html">会社概要</a></li><li><a href="business.html">事業内容</a></li><li><a href="access.html">アクセス</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></nav>
+    <nav aria-label="フッターメニュー"><ul class="footer-nav"><li><a href="index.html">トップ</a></li><li><a href="company.html">会社概要</a></li><li><a href="business.html">事業内容</a></li><li><a href="access.html">アクセス</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">個人情報保護方針</a></li></ul></nav>
   </div>
   <p class="copyright"><small>&copy; 2026 Feel Co., Ltd.</small></p>
 </footer>
+<a class="to-top" href="#main" aria-label="ページの先頭へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></a>
+<script src="js/site.js"></script>
 <script src="js/motion.js"></script>
 </body>
 </html>
