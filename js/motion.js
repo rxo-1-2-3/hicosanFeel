@@ -1,0 +1,255 @@
+(function () {
+  // プレビュー用の切り替えパネルは <html data-demo> のときだけ出す
+  var DEMO = document.documentElement.hasAttribute('data-demo');
+  var q = new URLSearchParams(location.search);
+  var store = {};
+  try { store = JSON.parse(sessionStorage.getItem('feel-demo') || '{}'); } catch (e) {}
+  if (DEMO) ['loader', 'hero', 'cursor', 'replay'].forEach(function (k) { if (!q.has(k) && store[k]) q.set(k, store[k]); });
+  var go = function () {
+    var o = {}; q.forEach(function (v, k) { o[k] = v; });
+    try { sessionStorage.setItem('feel-demo', JSON.stringify(o)); } catch (e) {}
+    location.reload();
+  };
+  var cfg = {
+    loader: q.get('loader') || 'bird',   // bird | logo | none
+    hero:   q.get('hero')   || '1',      // 1 | 2 | 0（止まった絵）
+    cursor: q.get('cursor') || 'foot'    // foot | spark | none
+  };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* 背景の動き */
+  var hero = document.querySelector('.mv-frame, .hero');
+  if (hero && cfg.hero !== '0') hero.classList.add('motion-' + cfg.hero);
+
+  /* ローディング（同じタブでは最初の1回だけ。動きを減らす設定なら出さない） */
+  var BIRD = '<svg class="bird" viewBox="0 0 46 46" aria-hidden="true">' +
+    '<g class="leg-a"><path d="M22 36 L21 44 M21 44 l-3 1 M21 44 l2 1" stroke="#b08d57" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>' +
+    '<g class="leg-b"><path d="M26 36 L27 44 M27 44 l-2 1 M27 44 l3 1" stroke="#b08d57" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>' +
+    '<g class="body"><path d="M8 22 Q4 16 2 18 Q5 23 9 25Z" fill="#1f2a44"/>' +
+    '<ellipse cx="23" cy="25" rx="15" ry="12.5" fill="#1f2a44"/>' +
+    '<ellipse cx="27" cy="29" rx="9" ry="7.5" fill="#f7f5f0"/>' +
+    '<path d="M14 22 Q22 18 27 25 Q20 28 14 22Z" fill="#2c3a5c"/>' +
+    '<circle cx="33" cy="19" r="1.8" fill="#fff"/><circle cx="33.4" cy="19" r="1.1" fill="#111"/>' +
+    '<path d="M37.5 20 L42 21.5 L37.5 23Z" fill="#c9a96e"/></g></svg>';
+  var PRINT = '<svg viewBox="0 0 8 8"><path d="M4 7 L4 3 M4 3 L1.5 0.5 M4 3 L4 0 M4 3 L6.5 0.5" stroke="#b08d57" stroke-width="1" fill="none" stroke-linecap="round"/></svg>';
+  var LOGO = '<svg class="logo-draw" viewBox="0 0 260 110" aria-hidden="true">' +
+    '<text class="sub" x="130" y="22" text-anchor="middle">株式会社</text>' +
+    '<text x="130" y="86" text-anchor="middle">Feel</text>' +
+    '<line x1="20" y1="102" x2="240" y2="102"/></svg>';
+
+  /* 小鳥の設定（パネルで変えられる） */
+  var bird = { size: 56, dur: 2.2, name: 32, pattern: 'pause' };
+  if (DEMO) try { var bs = JSON.parse(sessionStorage.getItem('feel-bird') || '{}'); for (var k0 in bs) bird[k0] = bs[k0]; } catch (e) {}
+  var saveBird = function () { try { sessionStorage.setItem('feel-bird', JSON.stringify(bird)); } catch (e) {} };
+  var keep = false, loaderEl = null, timers = [];
+
+  // 動きのパターン: 時間(0〜1)に対する進み具合(0〜1)の折れ線
+  var PATTERNS = {
+    walk:  { label: 'てくてく歩く', path: [[0, 0], [1, 1]], step: 0.28, prints: 8 },
+    choko: { label: 'ちょこちょこ', path: [[0, 0], [1, 1]], step: 0.13, prints: 14 },
+    pause: { label: '立ち止まる', path: [[0, 0], [0.3, 0.4], [0.48, 0.4], [0.75, 0.78], [0.9, 0.78], [1, 1]], step: 0.28, prints: 8, stops: [[0.3, 0.48], [0.75, 0.9]] },
+    hop:   { label: 'ぴょんぴょん', path: [[0, 0], [1, 1]], hops: 6 }
+  };
+  var timeAt = function (path, x) { // 進み具合 x に着く時間
+    for (var i = 1; i < path.length; i++) {
+      if (x <= path[i][1] + 1e-9 && path[i][1] > path[i - 1][1]) {
+        var p0 = path[i - 1], p1 = path[i];
+        return p0[0] + (p1[0] - p0[0]) * (x - p0[1]) / (p1[1] - p0[1]);
+      }
+    }
+    return 1;
+  };
+
+  var buildBird = function (stage) {
+    var pat = PATTERNS[bird.pattern] || PATTERNS.walk;
+    var size = +bird.size, dur = +bird.dur * 1000;
+    var stageW = Math.max(260, size * 4.6);
+    var travel = stageW - size;
+    stage.className = 'loader-stage is-bird';
+    stage.style.setProperty('--bird-size', size + 'px');
+    stage.style.setProperty('--stage-w', stageW + 'px');
+    stage.style.setProperty('--name-size', bird.name + 'px');
+    stage.style.setProperty('--print-size', Math.round(size / 7) + 'px');
+    var stepSec = pat.step ? pat.step * (+bird.dur / 2.2) * Math.max(0.6, size / 56) : 0.28;
+    stage.style.setProperty('--step', Math.max(0.08, stepSec).toFixed(2) + 's');
+    var html = '<div class="loader-ground"></div>' + BIRD;
+    var ps = size / 7, footX = size * 0.5; // 足の位置（小鳥の左端からの距離）
+    var addPrint = function (x, t, dy) {
+      html += '<span class="print" style="left:' + (x + footX - ps / 2).toFixed(1) + 'px;bottom:' + (19 + dy) + 'px;animation-delay:' + (t / 1000).toFixed(2) + 's">' + PRINT + '</span>';
+    };
+    if (pat.hops) {
+      for (var h = 1; h <= pat.hops; h++) {
+        var x = travel * h / pat.hops, t = dur * h / pat.hops;
+        addPrint(x - ps * 0.6, t, 2); addPrint(x + ps * 0.6, t, 2);
+      }
+    } else {
+      for (var i = 0; i < pat.prints; i++) {
+        var f = (i + 0.5) / pat.prints;
+        addPrint(travel * f, dur * timeAt(pat.path, f), i % 2 ? 0 : 3);
+      }
+    }
+    stage.innerHTML = '<p class="ld-logo"><span>株式会社</span>Feel</p>' + html +
+      '<div class="ld-fill"></div><p class="ld-meta"><span>Loading<i>.</i><i>.</i><i>.</i></span><span class="ld-pct">0%</span></p>';
+    var el = stage.querySelector('.bird');
+    var frames = [];
+    if (pat.hops) {
+      el.classList.add('is-hop');
+      var n = pat.hops, hopH = size * 0.45;
+      for (var j = 0; j <= n * 4; j++) {
+        var o = j / (n * 4), phase = (j % 4) / 4;
+        var y = phase === 0 ? 0 : -hopH * Math.sin(Math.PI * phase);
+        frames.push({ offset: o, transform: 'translate(' + (travel * o).toFixed(1) + 'px,' + y.toFixed(1) + 'px)' });
+      }
+    } else {
+      pat.path.forEach(function (p) { frames.push({ offset: p[0], transform: 'translate(' + (travel * p[1]).toFixed(1) + 'px,0)' }); });
+    }
+    if (el.animate) el.animate(frames, { duration: dur, fill: 'forwards', easing: 'linear' });
+    // 進み具合バーと％（小鳥の位置に合わせる）
+    var fill = stage.querySelector('.ld-fill'), pct = stage.querySelector('.ld-pct'), t0 = performance.now();
+    var progAt = function (t) {
+      var p = pat.path;
+      for (var i = 1; i < p.length; i++) if (t <= p[i][0]) return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (t - p[i - 1][0]) / (p[i][0] - p[i - 1][0]);
+      return 1;
+    };
+    (function tick() {
+      if (!stage.isConnected) return;
+      var t = Math.min(1, (performance.now() - t0) / dur), x = progAt(t);
+      fill.style.width = (x * travel + size * 0.5) + 'px';
+      pct.textContent = Math.round(x * 100) + '%';
+      if (t < 1) requestAnimationFrame(tick);
+    })();
+    // 立ち止まる案: 止まっている間は足を止め、ついばむ
+    (pat.stops || []).forEach(function (s) {
+      timers.push(setTimeout(function () {
+        el.classList.add('is-still');
+        var body = el.querySelector('.body');
+        if (body.animate) body.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(18deg)' }, { transform: 'rotate(0)' }, { transform: 'rotate(18deg)' }, { transform: 'rotate(0)' }],
+          { duration: (s[1] - s[0]) * dur, easing: 'ease-in-out' });
+      }, s[0] * dur));
+      timers.push(setTimeout(function () { el.classList.remove('is-still'); }, s[1] * dur));
+    });
+    return dur;
+  };
+
+  var showLoader = function () {
+    timers.forEach(clearTimeout); timers = [];
+    if (loaderEl) loaderEl.remove();
+    var el = document.createElement('div');
+    el.className = 'loader'; el.setAttribute('aria-hidden', 'true');
+    var stage = document.createElement('div'); stage.className = 'loader-stage';
+    el.appendChild(stage); document.body.appendChild(el); loaderEl = el;
+    var minTime;
+    if (cfg.loader === 'bird') minTime = buildBird(stage) + 150;
+    else { stage.innerHTML = LOGO; minTime = 2000; }
+    loaderEl.classList.toggle('is-bird-loader', cfg.loader === 'bird');
+    var start = Date.now();
+    var finish = function () {
+      timers.push(setTimeout(function () {
+        if (keep) { showLoader(); return; } // 「表示したまま」のときは繰り返す
+        el.classList.add('is-done'); window.dispatchEvent(new Event('feel:loaded')); setTimeout(function () { el.remove(); }, 700);
+      }, Math.max(0, minTime - (Date.now() - start)) + (keep ? 600 : 0)));
+      try { sessionStorage.setItem('feel-loaded', '1'); } catch (e) {}
+    };
+    if (document.readyState === 'complete') finish(); else window.addEventListener('load', finish, { once: true });
+  };
+
+  var force = q.get('replay') === '1';
+  if (force) { q.set('replay', '0'); try { var o2 = JSON.parse(sessionStorage.getItem('feel-demo') || '{}'); o2.replay = '0'; sessionStorage.setItem('feel-demo', JSON.stringify(o2)); } catch (e) {} }
+  if (cfg.loader !== 'none' && !reduce && (force || !(function(){ try { return sessionStorage.getItem('feel-loaded'); } catch (e) { return null; } })())) {
+    showLoader();
+  }
+
+  /* カーソルの足跡（マウス操作の端末だけ。スマホと動きを減らす設定では出さない） */
+  if (cfg.cursor !== 'none' && finePointer && !reduce) {
+    var last = null, side = 1, dist = cfg.cursor === 'foot' ? 34 : 14;
+    window.addEventListener('mousemove', function (e) {
+      if (last) {
+        var dx = e.clientX - last.x, dy = e.clientY - last.y;
+        if (dx * dx + dy * dy < dist * dist) return;
+      }
+      var t = document.createElement('span');
+      if (cfg.cursor === 'foot') {
+        var ang = last ? Math.atan2(e.clientY - last.y, e.clientX - last.x) * 180 / Math.PI + 90 : 0;
+        var nx = last ? -(e.clientY - last.y) : 0, ny = last ? (e.clientX - last.x) : 0, len = Math.hypot(nx, ny) || 1;
+        side = -side;
+        t.className = 'trail';
+        t.style.left = (e.clientX + side * 6 * nx / len) + 'px';
+        t.style.top = (e.clientY + side * 6 * ny / len) + 'px';
+        t.style.transform = 'rotate(' + ang + 'deg)';
+        t.innerHTML = PRINT.replace('<svg', '<svg width="14" height="14"');
+      } else {
+        t.className = 'trail spark';
+        t.style.left = (e.clientX + (Math.random() * 8 - 4)) + 'px';
+        t.style.top = (e.clientY + (Math.random() * 8 - 4)) + 'px';
+      }
+      document.body.appendChild(t);
+      setTimeout(function () { t.remove(); }, 1500);
+      last = { x: e.clientX, y: e.clientY };
+    }, { passive: true });
+  }
+
+  /* プレビュー用パネル（本番では消す） */
+  if (DEMO && q.get('panel') !== '0') {
+    var opts = { loader: [['bird', 'A 小鳥'], ['logo', 'B ロゴ'], ['none', 'なし']],
+                 hero: [['1', '1 光のゆらぎ'], ['2', '2 光の粒'], ['0', '止める']],
+                 cursor: [['foot', 'A 足跡'], ['spark', 'B 金の粒'], ['none', 'なし']] };
+    var labels = { loader: 'ローディング', hero: '背景の動き', cursor: 'カーソル' };
+    var p = document.createElement('div'); p.className = 'demo-panel';
+    Object.keys(opts).forEach(function (k) {
+      p.insertAdjacentHTML('beforeend', '<p>' + labels[k] + '</p>');
+      var row = document.createElement('div'); row.className = 'row';
+      opts[k].forEach(function (o) {
+        var b = document.createElement('button'); b.textContent = o[1];
+        if (cfg[k] === o[0]) b.className = 'on';
+        b.onclick = function () { q.set(k, o[0]); q.set('replay', k === 'loader' ? '1' : '0'); go(); };
+        row.appendChild(b);
+      });
+      p.appendChild(row);
+    });
+    var r = document.createElement('button'); r.textContent = 'ローディングをもう一度';
+    r.onclick = function () { if (cfg.loader === 'none') return; showLoader(); };
+    p.appendChild(r);
+    if (cfg.loader === 'bird') {
+      var t = document.createElement('div'); t.className = 'tune';
+      t.innerHTML = '<p>小鳥の調整</p>' +
+        '<label>小鳥のサイズ<input type="range" data-k="size" min="28" max="120" step="2"><span class="val"></span></label>' +
+        '<label>歩く時間<input type="range" data-k="dur" min="1" max="5" step="0.1"><span class="val"></span></label>' +
+        '<label>文字のサイズ<input type="range" data-k="name" min="10" max="80" step="1"><span class="val"></span></label>' +
+        '<p>動きのパターン</p><div class="row pat"></div>' +
+        '<label class="keep"><input type="checkbox"> 表示したまま繰り返す</label>' +
+        '<p class="code"></p>';
+      var units = { size: 'px', dur: '秒', name: 'px' };
+      var code = t.querySelector('.code');
+      var showCode = function () { code.textContent = '今の設定: サイズ ' + bird.size + 'px／' + bird.dur + '秒／文字 ' + bird.name + 'px／' + PATTERNS[bird.pattern].label; };
+      var replayTimer;
+      t.querySelectorAll('input[type=range]').forEach(function (inp) {
+        var k = inp.dataset.k, v = inp.nextElementSibling;
+        inp.value = bird[k]; v.textContent = bird[k] + units[k];
+        inp.oninput = function () {
+          bird[k] = +inp.value; v.textContent = inp.value + units[k]; saveBird(); showCode();
+          clearTimeout(replayTimer); replayTimer = setTimeout(showLoader, 250);
+        };
+      });
+      var pr = t.querySelector('.pat');
+      Object.keys(PATTERNS).forEach(function (k) {
+        var b = document.createElement('button'); b.textContent = PATTERNS[k].label;
+        if (bird.pattern === k) b.className = 'on';
+        b.onclick = function () {
+          bird.pattern = k; saveBird(); showCode();
+          pr.querySelectorAll('button').forEach(function (x) { x.className = x === b ? 'on' : ''; });
+          showLoader();
+        };
+        pr.appendChild(b);
+      });
+      var kc = t.querySelector('.keep input');
+      kc.onchange = function () { keep = kc.checked; if (keep) showLoader(); };
+      var rs = document.createElement('button'); rs.textContent = '最初の設定に戻す';
+      rs.onclick = function () { bird = { size: 56, dur: 2.2, name: 32, pattern: 'pause' }; saveBird(); q.set('replay', '1'); go(); };
+      t.appendChild(rs);
+      showCode();
+      p.appendChild(t);
+    }
+    document.body.appendChild(p);
+  }
+})();
