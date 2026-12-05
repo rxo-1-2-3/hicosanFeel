@@ -9,7 +9,14 @@
 
 HTML と CSS（演出用に少しの JavaScript）だけでできた静的サイトです。`index.html` をブラウザで開くと見られます。
 
-- ページ: トップ / 会社概要（代表あいさつ・企業理念・会社情報） / 事業内容 / アクセス / お問い合わせ / 個人情報保護方針 / 404
+- ページ（17枚）
+  - トップ `index.html`
+  - 会社を知る `company.html` → 代表あいさつ `company-message.html` / 企業理念 `company-philosophy.html` / 会社情報 `company-profile.html`
+  - 事業を知る `business.html` → 有価証券の保有および管理 `business-assets.html` / 文化・教育関連事業の運営 `business-culture.html` / 各種コンサルティング業務 `business-consult.html` / 事業に対する姿勢 `business-stance.html`
+  - アクセス `access.html` → 所在地・地図 `access-map.html` / 最寄り駅 `access-station.html`
+  - お問い合わせ `contact.html` → お電話・メール `contact-tel-mail.html` / 個人情報保護方針 `privacy.html`
+  - 404 `404.html`
+  - 親ページは子ページへの案内、子ページの下には同じ項目の他のページへのボタン
 - レイアウト: excellent ブランチの採用サイトを「見せ方の見本」にしたオリジナル（コード・文章・画像・計測タグ・フォントは使っていない）
   - 角丸の枠で区切ったパネル、浮いた丸いヘッダー、全画面サイトマップ（Menu）
   - 大きな見出しを1字ずつ下から出す、英字のイタリックのサブタイトル、(1)(2)(3) の番号付きリスト
@@ -30,3 +37,4 @@ HTML と CSS（演出用に少しの JavaScript）だけでできた静的サイ
 - 休業日に「年末年始」を追加、最寄り駅（西国立・立川）は徒歩分数なし
 - 「金融商品の勧誘・販売や投資助言は行っていない」「有価証券の保有は自己資金」の記載
 - 設立日・資本金は未記載
+- 「反社会的勢力とは一切の関係を持たない」の記載（事業に対する姿勢）

@@ -266,7 +266,7 @@ a:hover .arr { transform: translateX(4px); }
 .motto { font-family: var(--serif); color: #fff; font-size: clamp(30px, 4.6vw, 60px); letter-spacing: .1em; line-height: 1.6; }
 .motto-sub { margin-top: 28px; max-width: 760px; font-family: var(--serif); line-height: 2.2; }
 .policy { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.policy li { display: grid; gap: 10px; padding: 32px 28px; border-radius: 20px; border: 1px solid rgba(216,189,138,.3); background: rgba(255,255,255,.04); }
+.policy > li { display: grid; gap: 10px; padding: 32px 28px; border-radius: 20px; border: 1px solid rgba(216,189,138,.3); background: rgba(255,255,255,.04); }
 .policy h3 { color: #fff; font-size: 20px; letter-spacing: .12em; }
 .policy p { font-size: 15px; line-height: 1.9; margin-top: 6px; }
 .dark .kw-num { color: var(--gold-light); }
@@ -392,4 +392,43 @@ a:hover .arr { transform: translateX(4px); }
   .js .reveal, .js .split .ch, .js .mv-ttl .in, .js .mv-txt .in { opacity: 1 !important; transform: none !important; transition: none !important; }
   .mq-track, .mv-scroll .bar span { animation: none; }
   .stalker { display: none; }
+}
+
+/* ===== 案内ページと子ページ ===== */
+.hub-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.hub-card { position: relative; display: grid; grid-template-columns: 1fr auto; align-content: start; row-gap: 6px; height: 100%; min-height: 240px; padding: 32px 30px 30px; border-radius: 24px; background: var(--paper); text-decoration: none; color: var(--text); transition: background .4s, transform .4s var(--ease), box-shadow .4s; }
+.hub-card:hover { background: #fff; color: var(--text); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(20,27,46,.08); }
+.hub-card .kw-num { grid-column: 1 / -1; }
+.hub-en { grid-column: 1 / -1; font-family: var(--latin); font-style: italic; color: var(--gold); line-height: 1.4; }
+.hub-ttl { grid-column: 1; font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px); color: var(--navy); letter-spacing: .08em; line-height: 1.5; }
+.hub-txt { grid-column: 1 / -1; margin-top: 10px; font-size: 15px; color: var(--muted); }
+.hub-card .arr { position: absolute; right: 26px; bottom: 26px; }
+.sib { padding: 0 0 100px; }
+.sib-list { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sib-list a { display: inline-flex; gap: 10px; align-items: baseline; padding: 12px 24px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; font-family: var(--serif); font-size: 15px; }
+.sib-list a:hover { border-color: var(--gold); color: var(--navy); }
+.sib-list a[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.sib-num { font-family: var(--latin); color: var(--gold); }
+.sib-back { margin-top: 18px; font-size: 14px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.steps.one { grid-template-columns: 1fr; margin-top: 56px; }
+.steps li { padding: 32px 30px; border-radius: 20px; background: #fff; }
+.sec.tint .steps li { background: var(--ivory); }
+.steps.one li { background: var(--paper); }
+.steps h3 { font-size: 20px; letter-spacing: .1em; margin: 6px 0 10px; }
+.steps p { font-size: 15px; }
+.policy.light-cards > li { background: var(--paper); border-color: var(--line); }
+.policy.light-cards h3 { color: var(--navy); }
+.policy.light-cards .hub-en { margin-top: 2px; }
+.policy.light-cards .dot-list { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.station-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.station-cards li { padding: 34px 30px; border-radius: 24px; background: var(--paper); }
+.st-icon svg { width: 36px; height: 36px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 14px; }
+.st-line { font-size: 14px; color: var(--muted); }
+.st-name { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 32px); color: var(--navy); letter-spacing: .1em; }
+.access-info .access-table { margin-top: 40px; }
+@media (max-width: 820px) {
+  .steps, .station-cards { grid-template-columns: 1fr; }
+  .hub-card { min-height: 0; }
+  .sib { padding-bottom: 72px; }
 }
