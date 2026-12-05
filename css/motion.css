@@ -73,3 +73,9 @@
 .demo-panel .row { margin-bottom: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
 .demo-panel button { font: inherit; border: 1px solid var(--gold); background: #fff; color: var(--navy); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
 .demo-panel button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.demo-panel:not(.is-open) { padding: 0; border-radius: 999px; }
+.demo-toggle { display: block; width: 100%; font: inherit; font-weight: 500; border: 0; background: transparent; color: var(--navy); padding: 10px 18px; cursor: pointer; text-align: left; }
+.demo-panel.is-open .demo-toggle { padding: 0 0 8px; }
+.demo-toggle::before { content: "⚙ "; color: var(--gold); }
+@media (max-width: 820px) { .demo-panel.is-open { left: 8px; right: 8px; max-height: 70vh; } }

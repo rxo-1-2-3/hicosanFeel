@@ -277,7 +277,13 @@
                  hero: [['1', '1 光のゆらぎ'], ['2', '2 光の粒'], ['3', '3 光の帯'], ['4', '4 波紋'], ['5', '5 星空と流れ星'], ['6', '6 夜明け'], ['0', '止める']],
                  cursor: [['foot', 'A 足跡'], ['spark', 'B 金の粒'], ['feather', 'C 羽根'], ['ripple', 'D 波紋'], ['line', 'E 金の線'], ['star', 'F 星'], ['none', 'なし']] };
     var labels = { loader: 'ローディング', hero: '背景の動き', cursor: 'カーソル' };
-    var p = document.createElement('div'); p.className = 'demo-panel';
+    var wrapP = document.createElement('div'); wrapP.className = 'demo-panel';
+    var openP = false; try { openP = sessionStorage.getItem('feel-panel-open') === '1'; } catch (e) {}
+    var tg = document.createElement('button'); tg.type = 'button'; tg.className = 'demo-toggle';
+    var p = document.createElement('div'); p.className = 'demo-body';
+    var setP = function (o) { openP = o; p.hidden = !o; tg.textContent = o ? '演出の調整を閉じる' : '演出の調整'; wrapP.classList.toggle('is-open', o); try { sessionStorage.setItem('feel-panel-open', o ? '1' : '0'); } catch (e) {} };
+    tg.onclick = function () { setP(!openP); };
+    wrapP.appendChild(tg); wrapP.appendChild(p); setP(openP);
     Object.keys(opts).forEach(function (k) {
       p.insertAdjacentHTML('beforeend', '<p>' + labels[k] + '</p>');
       var row = document.createElement('div'); row.className = 'row';
@@ -343,6 +349,6 @@
       showCode();
       p.appendChild(t);
     }
-    document.body.appendChild(p);
+    document.body.appendChild(wrapP);
   }
 })();

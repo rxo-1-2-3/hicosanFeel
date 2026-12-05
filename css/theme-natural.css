@@ -1,0 +1,156 @@
+/* =========================================================
+   名刺イメージ版（生成り地・こげ茶の明朝・金の縦線・斜めの写真）
+   style.css の後に読み込むと、紺と金の版から切り替わる
+   ========================================================= */
+:root {
+  --navy: #6f4a2a;          /* こげ茶（見出し・文字の主色） */
+  --navy-deep: #3a2a1b;
+  --navy-2: #85603d;
+  --gold: #cca300;          /* 名刺の金の縦線 */
+  --gold-light: #e2c766;
+  --ivory: #f7f4e9;         /* 生成り */
+  --paper: #fdfbf5;
+  --line: #e6dfcd;
+  --text: #4a3a2c;
+  --muted: #85776a;
+  --green: #5d6f3a;
+  --green-deep: #2f3a22;
+}
+body { background: var(--ivory); }
+h1, h2, h3 { font-weight: 600; }
+
+/* 見出し: 左に金の縦線（名刺の社名と同じ） */
+.sub-ttl { font-style: normal; color: var(--green); letter-spacing: .16em; font-size: 15px; }
+.sub-ttl::before { display: none; }
+.ttl-xl, .ttl-xxl { position: relative; padding-left: .5em; letter-spacing: .14em; }
+.ttl-xl::before, .ttl-xxl::before { content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 5px; background: var(--gold); }
+.s-head:not(.left) .ttl-xl { display: inline-block; }
+.light h2, .light .s-txt { color: var(--navy); }
+.sub-ttl.light, .light .sub-ttl { color: var(--green); }
+
+/* ボタン */
+.btn { background: var(--navy); }
+.btn:hover { background: var(--navy-2); }
+.btn-gold { background: var(--gold); color: #fff; }
+.btn-gold:hover { background: #b38f00; }
+.btn-line-light { background: transparent; border-color: var(--navy); color: var(--navy); }
+.btn-line-light:hover { background: rgba(111,74,42,.06); color: var(--navy); }
+
+/* ヘッダー: 明るい地なので常にこげ茶 */
+.site-header { color: var(--navy); background: rgba(253,251,245,.9); box-shadow: 0 6px 24px rgba(58,42,27,.06); }
+.site-header.is-scrolled { background: rgba(253,251,245,.94); }
+.menu-open .site-header { color: #fff; background: transparent; box-shadow: none; }
+.gn-link:hover, .gn-link[aria-current="page"] { background: rgba(204,163,0,.16); }
+.logo-main { font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: .18em; }
+.logo-sub { font-size: 14px; font-weight: 600; letter-spacing: .14em; }
+.logo { padding-left: 12px; border-left: 4px solid var(--gold); align-items: center; }
+.sitemap { background: var(--green-deep) url("../images/photo-bokeh.jpg") right center / 40% auto no-repeat; }
+.sitemap::before { content: ""; position: fixed; inset: var(--frame); border-radius: var(--radius); background: linear-gradient(90deg, var(--green-deep) 55%, rgba(47,58,34,.4)); pointer-events: none; }
+.sitemap-inner { position: relative; }
+.sitemap-name { color: rgba(226,199,102,.2); font-family: var(--serif); font-weight: 600; letter-spacing: .1em; }
+
+/* メインビジュアル: 生成りの地＋右に斜めに切った写真 */
+.mv-frame { background: var(--paper); color: var(--navy); }
+.mv-frame[class*="motion-"] { background-image: none; }
+.mv-bg { left: auto; width: 54%; background: url("../images/photo-leaf.jpg") 40% center / cover no-repeat; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); animation: slow-zoom 24s ease-in-out infinite alternate; transform-origin: 60% 50%; }
+@keyframes slow-zoom { to { transform: scale(1.08); } }
+.mv-frame::after { content: ""; position: absolute; top: 0; bottom: 0; right: 58%; width: 6px; background: var(--gold); transform: skewX(-12deg); transform-origin: top; opacity: 0; }
+.mv-ttl { color: var(--navy); font-weight: 600; letter-spacing: .12em; font-size: clamp(28px, 3.6vw, 54px); }
+.mv-head { max-width: 46%; }
+.mv-head::before { content: ""; position: absolute; left: -24px; top: .3em; height: 2.6em; width: 5px; background: var(--gold); }
+.mv-txt { color: var(--green); }
+.mv-vertical { color: rgba(255,255,255,.85); }
+.mv-scroll { color: var(--navy); left: clamp(28px, 7vw, 110px); transform: none; align-items: flex-start; }
+.mv-scroll .bar { background: rgba(111,74,42,.2); }
+.mv-scroll .bar span { background: var(--gold); }
+
+/* イントロ */
+.intro-body::after { background: linear-gradient(rgba(247,244,233,0), var(--ivory)); }
+.intro-big { font-weight: 600; }
+.acc-btn { border-color: var(--navy); color: var(--navy); }
+
+/* 流れる文字 */
+.mq-track span { -webkit-text-stroke: 1px rgba(111,74,42,.35); }
+.mq-track .mq-en { color: var(--green); font-style: normal; }
+
+/* 事業の枠: 深い緑＋右に写真 */
+.jobs-frame { background: var(--green-deep); }
+.jobs-bg { background: url("../images/photo-bokeh.jpg") center / cover no-repeat; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
+.jobs-bg::before { content: ""; position: absolute; inset: 0; background: rgba(47,58,34,.35); }
+.jobs-bg-item .i-bg { fill: rgba(253,251,245,.82); }
+.jobs-bg-item .i-line { stroke: var(--navy); }
+.jobs-bg-item .i-fill { fill: var(--green); }
+.jobs-bg-item svg { width: 60%; border-radius: 20px; overflow: hidden; }
+.jobs-inner .ttl-xl, .jobs-inner .s-txt { color: #fff; }
+.jobs-inner .sub-ttl { color: var(--gold-light); }
+.job a, .job-ttl { color: #fff; }
+.job-num, .job-en { color: var(--gold-light); }
+.btn-line-light { border-color: rgba(226,199,102,.6); color: #fff; }
+.btn-line-light:hover { color: #fff; background: rgba(255,255,255,.08); }
+
+/* 地図の枠 */
+.about-map, .access-map { background: #ece6d6; }
+
+/* お問い合わせの枠: 写真を暗く敷く */
+.cta-frame { background: linear-gradient(90deg, rgba(58,42,27,.92) 30%, rgba(58,42,27,.55)), url("../images/photo-leaf.jpg") center / cover no-repeat; }
+.cta-head .sub-ttl { color: var(--gold-light); }
+.cta-head .ttl-xl { color: #fff; }
+.cta-icon svg { stroke: var(--gold-light); }
+.cta-label { font-style: normal; color: var(--gold-light); }
+
+/* 下層ページの見出し: 生成り＋右に斜めのボケ写真（名刺と同じ構図） */
+.ph-frame { background: var(--paper); color: var(--navy); overflow: hidden; }
+.ph-frame::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 34%; background: url("../images/photo-bokeh.jpg") center / cover no-repeat; clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); }
+.ph-frame > * { position: relative; z-index: 1; max-width: 62%; }
+.ph-frame h1 { color: var(--navy); }
+.ph-lead { color: var(--text); }
+.crumb li + li::before { color: var(--gold); }
+
+/* 濃い面 */
+.sec.dark { background: var(--green-deep); color: #e7e2d3; }
+.sec.dark .ttl-xl, .sec.dark .motto { color: #fff; }
+.sec.dark .sub-ttl { color: var(--gold-light); }
+.policy h3 { color: #fff; }
+.policy.light-cards h3 { color: var(--navy); }
+.policy > li { border-color: rgba(226,199,102,.3); }
+
+/* イラストの色 */
+.i-line { stroke: var(--navy); }
+.i-fill { fill: var(--green); }
+.i-bar rect, .i-leaf { fill: var(--gold); }
+.i-grid { stroke: var(--gold); }
+
+/* カード類 */
+.kw-num, .biz-num span, .p-num, .sib-num { color: var(--gold); }
+.kw-en, .biz-num, .hub-en, .job-en, .next-en { font-style: normal; color: var(--green); letter-spacing: .1em; }
+.arr { background: var(--gold); }
+.check-list li::before, .dot-list li::before { border-color: var(--gold); }
+.dot-list li::before { background: var(--gold); }
+.sib-list a[aria-current="page"] { background: var(--navy); border-color: var(--navy); }
+
+/* フッター */
+.f-logo { font-family: var(--serif); font-weight: 600; font-size: 40px; letter-spacing: .14em; padding-left: 16px; border-left: 5px solid var(--gold); }
+.f-vertical { color: rgba(93,111,58,.5); font-style: normal; }
+.to-top { background: var(--navy); }
+.stalker { background: var(--gold); }
+.stalker.is-link { background: rgba(204,163,0,.2); }
+
+/* ローディング */
+.loader { background: var(--ivory) !important; }
+.ld-logo { font-family: var(--serif) !important; letter-spacing: .16em; padding-left: .4em; border-left: 4px solid var(--gold); }
+
+@media (max-width: 820px) {
+  .mv-bg { width: 100%; height: 46%; top: auto; clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%); }
+  .mv-head { max-width: none; bottom: auto; top: 110px; left: 34px; }
+  .mv-ttl { font-size: clamp(22px, 6.6vw, 36px); letter-spacing: .08em; }
+  .mv-head::before { left: -16px; }
+  .mv-scroll { display: none; }
+  .ph-frame::after { width: 40%; opacity: .9; }
+  .ph-frame > * { max-width: 78%; }
+  .ph-frame .ttl-xxl { font-size: 28px; letter-spacing: .1em; }
+  .ph-frame::after { width: 30%; }
+  .jobs-bg { clip-path: none; }
+  .logo-main { font-size: 20px; }
+  .f-logo { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .mv-bg { animation: none; } }
