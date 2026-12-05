@@ -2,11 +2,11 @@
 .hero.motion-1 { background-image: url("../images/hero-motion-1.svg"); }
 .hero.motion-2 { background-image: url("../images/hero-motion-2.svg"); }
 @media (prefers-reduced-motion: reduce) {
-  .hero.motion-1, .hero.motion-2 { background-image: url("../images/hero.svg"); }
+  .hero.motion-1, .hero.motion-2, .mv-frame.motion-1, .mv-frame.motion-2 { background-image: url("../images/hero.svg") !important; }
 }
 
 /* ローディング */
-.loader { position: fixed; inset: 0; z-index: 1000; background: #f7f5f0; display: flex; align-items: center; justify-content: center; transition: opacity .6s ease, visibility .6s; }
+.loader { position: fixed; inset: 0; z-index: 1000; background: #f4f1ea; display: flex; align-items: center; justify-content: center; transition: opacity .6s ease, visibility .6s; }
 .loader.is-done { opacity: 0; visibility: hidden; }
 .loader-stage { position: relative; width: 260px; height: 120px; }
 .loader-ground { position: absolute; left: 0; right: 0; bottom: 26px; height: 1px; background: linear-gradient(90deg, transparent, #b08d57 20%, #b08d57 80%, transparent); }
@@ -14,7 +14,15 @@
 
 /* 案A: 小鳥が歩く（動きは js/motion.js で作る） */
 .loader-stage.is-bird { width: var(--stage-w, 260px); height: calc(var(--bird-size, 56px) + 70px); }
-.loader-stage.is-bird .loader-name { bottom: auto; top: calc(100% - 14px); font-size: var(--name-size, 32px); }
+.loader-stage.is-bird .loader-ground { background: rgba(176,141,87,.25); }
+.ld-logo { position: absolute; left: 50%; bottom: calc(100% + 28px); transform: translateX(-50%); margin: 0; white-space: nowrap; font-family: var(--latin); font-weight: 600; color: var(--navy); font-size: var(--name-size, 32px); line-height: 1; letter-spacing: .06em; }
+.ld-logo span { font-family: var(--serif); font-weight: 400; font-size: max(12px, calc(var(--name-size, 32px) * .32)); margin-right: .5em; letter-spacing: .1em; vertical-align: middle; }
+.ld-fill { position: absolute; left: 0; bottom: 26px; height: 1px; width: 0; background: var(--gold); }
+.ld-meta { position: absolute; left: 0; right: 0; top: calc(100% - 14px); margin: 0; display: flex; justify-content: space-between; font-family: var(--latin); color: var(--navy); letter-spacing: .12em; font-size: 15px; line-height: 1; }
+.ld-meta i { font-style: normal; animation: ld-dot 1.2s infinite; }
+.ld-meta i:nth-child(2) { animation-delay: .2s; } .ld-meta i:nth-child(3) { animation-delay: .4s; }
+@keyframes ld-dot { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+.ld-pct { color: var(--gold); font-variant-numeric: tabular-nums; }
 .bird { position: absolute; bottom: 26px; left: 0; width: var(--bird-size, 56px); height: var(--bird-size, 56px); will-change: transform; }
 .bird .body { animation: bob var(--step, .28s) ease-in-out infinite alternate; transform-origin: 23px 40px; }
 .bird .leg-a { animation: step var(--step, .28s) ease-in-out infinite alternate; transform-origin: 22px 36px; }

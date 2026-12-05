@@ -19,7 +19,7 @@
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* 背景の動き */
-  var hero = document.querySelector('.hero');
+  var hero = document.querySelector('.mv-frame, .hero');
   if (hero && cfg.hero !== '0') hero.classList.add('motion-' + cfg.hero);
 
   /* ローディング（同じタブでは最初の1回だけ。動きを減らす設定なら出さない） */
@@ -89,7 +89,8 @@
         addPrint(travel * f, dur * timeAt(pat.path, f), i % 2 ? 0 : 3);
       }
     }
-    stage.innerHTML = html + '<p class="loader-name">Feel</p>';
+    stage.innerHTML = '<p class="ld-logo"><span>株式会社</span>Feel</p>' + html +
+      '<div class="ld-fill"></div><p class="ld-meta"><span>Loading<i>.</i><i>.</i><i>.</i></span><span class="ld-pct">0%</span></p>';
     var el = stage.querySelector('.bird');
     var frames = [];
     if (pat.hops) {
@@ -104,6 +105,20 @@
       pat.path.forEach(function (p) { frames.push({ offset: p[0], transform: 'translate(' + (travel * p[1]).toFixed(1) + 'px,0)' }); });
     }
     if (el.animate) el.animate(frames, { duration: dur, fill: 'forwards', easing: 'linear' });
+    // 進み具合バーと％（小鳥の位置に合わせる）
+    var fill = stage.querySelector('.ld-fill'), pct = stage.querySelector('.ld-pct'), t0 = performance.now();
+    var progAt = function (t) {
+      var p = pat.path;
+      for (var i = 1; i < p.length; i++) if (t <= p[i][0]) return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (t - p[i - 1][0]) / (p[i][0] - p[i - 1][0]);
+      return 1;
+    };
+    (function tick() {
+      if (!stage.isConnected) return;
+      var t = Math.min(1, (performance.now() - t0) / dur), x = progAt(t);
+      fill.style.width = (x * travel + size * 0.5) + 'px';
+      pct.textContent = Math.round(x * 100) + '%';
+      if (t < 1) requestAnimationFrame(tick);
+    })();
     // 立ち止まる案: 止まっている間は足を止め、ついばむ
     (pat.stops || []).forEach(function (s) {
       timers.push(setTimeout(function () {
@@ -127,11 +142,12 @@
     var minTime;
     if (cfg.loader === 'bird') minTime = buildBird(stage) + 150;
     else { stage.innerHTML = LOGO; minTime = 2000; }
+    loaderEl.classList.toggle('is-bird-loader', cfg.loader === 'bird');
     var start = Date.now();
     var finish = function () {
       timers.push(setTimeout(function () {
         if (keep) { showLoader(); return; } // 「表示したまま」のときは繰り返す
-        el.classList.add('is-done'); setTimeout(function () { el.remove(); }, 700);
+        el.classList.add('is-done'); window.dispatchEvent(new Event('feel:loaded')); setTimeout(function () { el.remove(); }, 700);
       }, Math.max(0, minTime - (Date.now() - start)) + (keep ? 600 : 0)));
       try { sessionStorage.setItem('feel-loaded', '1'); } catch (e) {}
     };
