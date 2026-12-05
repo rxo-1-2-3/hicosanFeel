@@ -205,7 +205,30 @@
 
   /* カーソルの足跡（マウス操作の端末だけ。スマホと動きを減らす設定では出さない） */
   if (cfg.cursor !== 'none' && finePointer && !reduce) {
-    var last = null, side = 1, dist = cfg.cursor === 'foot' ? 34 : 14;
+    var last = null, side = 1, dist = { foot: 34, spark: 14, feather: 70, ripple: 46, star: 26 }[cfg.cursor] || 20;
+    var FEATHER = '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 20 Q6 9 18 3 Q19 12 8 17Z" fill="#d8bd8a" opacity=".85"/><path d="M5 20 L15 7" stroke="#b08d57" stroke-width="1" stroke-linecap="round"/></svg>';
+    var STAR = '<svg viewBox="0 0 24 24" width="12" height="12"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5Z" fill="#c9a96e"/></svg>';
+    // 金の線: 最近の位置をつないで描き、少しずつ消す
+    if (cfg.cursor === 'line') {
+      var cv = document.createElement('canvas'); cv.className = 'trail-canvas'; cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cv);
+      var ctx = cv.getContext('2d'), pts = [], dpr = Math.min(2, window.devicePixelRatio || 1);
+      var fit = function () { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      fit(); window.addEventListener('resize', fit);
+      window.addEventListener('mousemove', function (e) { pts.push({ x: e.clientX, y: e.clientY, t: performance.now() }); }, { passive: true });
+      (function draw() {
+        var now = performance.now();
+        pts = pts.filter(function (p) { return now - p.t < 600; });
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        for (var i = 1; i < pts.length; i++) {
+          var a = 1 - (now - pts[i].t) / 600;
+          ctx.strokeStyle = 'rgba(176,141,87,' + (a * 0.9).toFixed(3) + ')';
+          ctx.lineWidth = 0.5 + a * 2.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+        }
+        requestAnimationFrame(draw);
+      })();
+    }
     window.addEventListener('mousemove', function (e) {
       if (last) {
         var dx = e.clientX - last.x, dy = e.clientY - last.y;
@@ -221,13 +244,29 @@
         t.style.top = (e.clientY + side * 6 * ny / len) + 'px';
         t.style.transform = 'rotate(' + ang + 'deg)';
         t.innerHTML = PRINT.replace('<svg', '<svg width="14" height="14"');
+      } else if (cfg.cursor === 'line') {
+        return;
+      } else if (cfg.cursor === 'feather') {
+        t.className = 'trail feather';
+        t.style.left = e.clientX + 'px'; t.style.top = e.clientY + 'px';
+        t.style.setProperty('--r0', Math.round(Math.random() * 360) + 'deg');
+        t.style.setProperty('--dx', Math.round(Math.random() * 40 - 20) + 'px');
+        t.innerHTML = FEATHER;
+      } else if (cfg.cursor === 'ripple') {
+        t.className = 'trail ripple';
+        t.style.left = e.clientX + 'px'; t.style.top = e.clientY + 'px';
+      } else if (cfg.cursor === 'star') {
+        t.className = 'trail star';
+        t.style.left = (e.clientX + (Math.random() * 16 - 8)) + 'px';
+        t.style.top = (e.clientY + (Math.random() * 16 - 8)) + 'px';
+        t.innerHTML = STAR;
       } else {
         t.className = 'trail spark';
         t.style.left = (e.clientX + (Math.random() * 8 - 4)) + 'px';
         t.style.top = (e.clientY + (Math.random() * 8 - 4)) + 'px';
       }
       document.body.appendChild(t);
-      setTimeout(function () { t.remove(); }, 1500);
+      setTimeout(function () { t.remove(); }, 2000);
       last = { x: e.clientX, y: e.clientY };
     }, { passive: true });
   }
@@ -235,8 +274,8 @@
   /* プレビュー用パネル（本番では消す） */
   if (DEMO && q.get('panel') !== '0') {
     var opts = { loader: [['bird', 'A 小鳥'], ['logo', 'B ロゴ'], ['none', 'なし']],
-                 hero: [['1', '1 光のゆらぎ'], ['2', '2 光の粒'], ['0', '止める']],
-                 cursor: [['foot', 'A 足跡'], ['spark', 'B 金の粒'], ['none', 'なし']] };
+                 hero: [['1', '1 光のゆらぎ'], ['2', '2 光の粒'], ['3', '3 光の帯'], ['4', '4 波紋'], ['5', '5 星空と流れ星'], ['6', '6 夜明け'], ['0', '止める']],
+                 cursor: [['foot', 'A 足跡'], ['spark', 'B 金の粒'], ['feather', 'C 羽根'], ['ripple', 'D 波紋'], ['line', 'E 金の線'], ['star', 'F 星'], ['none', 'なし']] };
     var labels = { loader: 'ローディング', hero: '背景の動き', cursor: 'カーソル' };
     var p = document.createElement('div'); p.className = 'demo-panel';
     Object.keys(opts).forEach(function (k) {

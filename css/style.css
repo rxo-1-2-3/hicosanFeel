@@ -137,6 +137,10 @@ a:hover .arr { transform: translateX(4px); }
 .mv-bg { position: absolute; inset: 0; background: inherit; }
 .mv-frame.motion-1 { background-image: url("../images/hero-motion-1.svg"); }
 .mv-frame.motion-2 { background-image: url("../images/hero-motion-2.svg"); }
+.mv-frame.motion-3 { background-image: url("../images/hero-motion-3.svg"); }
+.mv-frame.motion-4 { background-image: url("../images/hero-motion-4.svg"); }
+.mv-frame.motion-5 { background-image: url("../images/hero-motion-5.svg"); }
+.mv-frame.motion-6 { background-image: url("../images/hero-motion-6.svg"); }
 .mv-head { position: absolute; left: clamp(28px, 7vw, 110px); bottom: clamp(100px, 18vh, 180px); right: 28px; }
 .mv-ttl { font-size: clamp(36px, 6.6vw, 96px); letter-spacing: .08em; line-height: 1.45; color: #fff; }
 .mv-ttl > span, .mv-txt > span { display: block; overflow: hidden; }
