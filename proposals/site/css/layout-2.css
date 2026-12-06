@@ -1,0 +1,82 @@
+/* ===== レイアウト2：縦書き・余白 =====
+   中央揃えの落ち着いた構成（参考サイトのシンプルさ）に、縦書きの見出しと広い余白で和の品格を足した案。
+   写真の上に名刺色の縦長の札を重ね、キャッチコピーを縦書きで。 */
+.sec-inner { max-width: 1000px; margin: 0 auto; padding: clamp(88px, 12vw, 150px) var(--side); }
+.sec-head { text-align: center; margin-bottom: 48px; }
+.sec-head h2::after { content: ""; display: block; width: var(--bar-w); height: 36px; margin: 20px auto 0; background: var(--accent); }
+.more { text-align: center; }
+
+@media (min-width: 1024px) {
+  .site-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 28px var(--side) 0; }
+  .brand { grid-column: 2; flex-direction: column; gap: 10px; }
+  .brand .brand-bar { width: 40px; height: var(--bar-w); }
+  .brand-name { font-size: 22px; letter-spacing: .24em; }
+  .header-contact { grid-column: 3; grid-row: 1; justify-self: end; text-align: right; font-size: 12px; line-height: 1.7; color: var(--text-sub); }
+  .header-contact a { font-family: var(--font-en); font-size: 20px; color: var(--heading); text-decoration: none; margin-left: 8px; }
+  .header-contact .en { color: var(--accent); }
+  .header-contact .hours { font-size: 11px; }
+  .gnav { grid-column: 1 / -1; margin-top: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .gnav ul { display: flex; justify-content: center; }
+  .gnav a { display: block; padding: 14px 30px; font-size: 14px; letter-spacing: .2em; color: var(--heading); position: relative; }
+  .gnav .en { display: none; }
+  .gnav li + li a::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 12px; margin-top: -6px; background: var(--line); }
+  .gnav a[aria-current] { color: var(--accent); }
+  .gnav a:hover { color: var(--accent); }
+
+  /* 見出しを縦書きに */
+  .sec-inner { display: grid; grid-template-columns: 110px 1fr; gap: 64px; align-items: start; }
+  .sec-head { writing-mode: vertical-rl; text-align: start; margin: 0; justify-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .sec-head .en { font-size: 12px; }
+  .sec-head h2 { font-size: 28px; letter-spacing: .3em; }
+  .sec-head h2::after { display: none; }
+  .sec-head::before { content: ""; width: var(--bar-w); height: 48px; background: var(--accent); margin-bottom: 18px; order: -1; }
+  .sec-body { padding-top: 8px; }
+  .more { text-align: left; }
+}
+
+/* ヒーロー：写真＋縦書きの札 */
+.hero { position: relative; margin: 28px var(--side) 0; height: min(78vh, 760px); min-height: 520px; }
+.hero-visual { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius); }
+.hero-photo { position: absolute; inset: -4%; animation: zoom 14s ease-out both; }
+@keyframes zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero-text { position: absolute; z-index: 1; right: 9%; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; background: var(--bg); padding: 56px 44px; display: flex; flex-direction: column; align-items: flex-start; gap: 0; box-shadow: 0 20px 60px rgba(0,0,0,.12); animation: fadein 1.6s .4s var(--ease) both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.hero-copy { color: var(--heading); font-weight: 500; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.9; letter-spacing: .22em; }
+.hero-copy span { display: block; white-space: nowrap; }
+.hero-copy span + span { padding-top: 2.2em; }
+.hero-en { font-family: var(--font-en); font-style: italic; color: var(--accent); font-size: 14px; letter-spacing: .2em; order: 2; margin-right: 18px; }
+.hero-company { order: 3; display: flex; align-items: center; gap: 12px; margin-right: auto; padding-top: 12px; color: var(--text-sub); font-size: 13px; letter-spacing: .3em; }
+.hero-company .brand-bar { width: var(--bar-w); height: 1.2em; }
+.hero-scroll { position: absolute; left: 32px; bottom: 32px; color: #fff; font-family: var(--font-en); font-size: 12px; letter-spacing: .3em; writing-mode: vertical-rl; padding-bottom: 56px; }
+.hero-scroll::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 44px; background: rgba(255,255,255,.7); }
+@media (max-width: 767px) {
+  .hero { margin: 12px 12px 0; height: 82vh; min-height: 520px; }
+  .hero-text { right: 50%; transform: translate(50%, -50%); padding: 40px 28px; }
+  .hero-copy { font-size: 24px; }
+  .hero-scroll { display: none; }
+}
+
+/* 下層ページ見出し：写真帯＋縦書きの札 */
+.page-head { position: relative; margin: 28px var(--side) 0; height: 320px; }
+.page-head-visual { position: absolute; inset: 0 0 0 0; border-radius: var(--radius); }
+.page-head-text { position: absolute; z-index: 1; right: 9%; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; background: var(--bg); padding: 36px 30px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 16px 40px rgba(0,0,0,.12); max-height: 280px; }
+.page-head .en { color: var(--accent); font-size: 12px; text-transform: uppercase; }
+.page-head h1 { color: var(--heading); font-weight: 500; font-size: 28px; letter-spacing: .3em; }
+.page-lead { display: none; }
+@media (max-width: 767px) { .page-head { margin: 12px 12px 0; height: 240px; } .page-head-text { right: 50%; transform: translate(50%, -50%); max-height: 210px; padding: 28px 24px; } .page-head h1 { font-size: 22px; } }
+
+/* 事業：中央の3つの札 */
+@media (min-width: 900px) {
+  .biz-list { grid-template-columns: repeat(3, 1fr); border-top: 0; gap: 0; }
+  .biz-item { grid-template-columns: 1fr; text-align: center; padding: 8px 24px 12px; border-bottom: 0; gap: 14px; }
+  .biz-item + .biz-item { border-left: 1px solid var(--line); }
+  .biz-num { font-size: 26px; }
+  .biz-item h3 { font-size: 17px; }
+  .sec-bizdetail .biz-item { text-align: left; }
+  .sec-bizdetail .biz-item h3 + p { font-size: 14px; }
+}
+
+/* アクセス：薄い写真の上に */
+.sec-access { background: var(--bg); overflow: hidden; }
+.sec-access::before { content: ""; position: absolute; inset: 0; background: var(--photo-img) center / cover; opacity: .12; filter: var(--photo-filter); }
+.sec-access .sec-inner { position: relative; }
