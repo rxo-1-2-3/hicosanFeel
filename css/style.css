@@ -451,3 +451,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* 横向きで
   .ph .ttl-xxl { font-size: clamp(26px, 8vw, 40px); letter-spacing: .06em; }
   .s-txt br, .ph-lead br { display: none; }
 }
+
+/* 地図を載せない版（所在地は文字のみ） */
+.access-grid.no-map { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+.about-grid.no-map { grid-template-columns: minmax(0, 1fr); }
+.about-grid.no-map > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; align-items: start; }
+.about-grid.no-map .s-head { grid-row: span 2; margin-bottom: 0; }
+@media (max-width: 820px) { .about-grid.no-map > div { grid-template-columns: minmax(0, 1fr); } .about-grid.no-map .s-head { margin-bottom: 32px; } }
+.access-grid.no-map .access-table { margin-top: 32px; }
