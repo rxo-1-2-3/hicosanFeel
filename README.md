@@ -11,9 +11,9 @@ HTML と CSS（演出用に少しの JavaScript）だけでできた静的サイ
 
 - ページ（17枚）
   - トップ `index.html`
-  - 会社を知る `company.html` → 代表あいさつ `company-message.html` / 企業理念 `company-philosophy.html` / 会社情報 `company-profile.html`
+  - 会社を知る `company.html` → 企業理念 `company-philosophy.html` / 会社情報 `company-profile.html`
   - 事業を知る `business.html` → 有価証券の保有および管理 `business-assets.html` / 文化・教育関連事業の運営 `business-culture.html` / 各種コンサルティング業務 `business-consult.html` / 事業に対する姿勢 `business-stance.html`
-  - アクセス `access.html` → 所在地・地図 `access-map.html` / 最寄り駅 `access-station.html`
+  - アクセス `access.html` → 所在地 `access-map.html`（地図・Googleマップへのリンクは載せない） / 最寄り駅 `access-station.html`
   - お問い合わせ `contact.html` → お電話・メール `contact-tel-mail.html` / 個人情報保護方針 `privacy.html`
   - 404 `404.html`
   - 親ページは子ページへの案内、子ページの下には同じ項目の他のページへのボタン
