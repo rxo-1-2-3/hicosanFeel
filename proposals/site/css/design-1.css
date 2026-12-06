@@ -1,0 +1,14 @@
+/* ===== デザイン1：クリーム×ブラウン（名刺に忠実） =====
+   名刺と同じクリーム地・こげ茶の明朝・金の縦線・緑のボケ写真。いちばん名刺と地続きに見える案。 */
+:root {
+  --bg: #f6f2e6; --bg-alt: #eee6d3; --surface: #fbf8ef;
+  --text: #5c4230; --text-sub: #8d7560; --heading: #6b4a2e;
+  --accent: #c9a227; --line: rgba(107, 74, 46, .2);
+  --dark-bg: #4a3423; --dark-text: #efe5cf;
+  --font-ja: "Shippori Mincho", "Yu Mincho", "YuMincho", serif;
+  --hero-img: url(../images/bokeh-green.jpg);
+  --photo-img: url(../images/bokeh-green.jpg);
+  --bar-w: 4px; --track: .12em;
+}
+.brand-name, .hero-copy, .sec-head h2, .page-head h1 { font-weight: 600; }
+.contact-item { box-shadow: 0 1px 0 var(--line); }

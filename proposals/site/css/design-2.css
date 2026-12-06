@@ -1,0 +1,27 @@
+/* ===== デザイン2：フォレスト（深緑×金） =====
+   名刺の写真の「緑」を主役に。ヘッダー・ヒーロー・交互の帯を深い森の色にして、金の線を際立たせる。
+   重厚で信用感のある印象。 */
+:root {
+  --bg: #f4f1e6; --bg-alt: #e9e5d6; --surface: #fbf9f2;
+  --text: #33392c; --text-sub: #6f7562; --heading: #2b3a27;
+  --accent: #c2a14a; --line: rgba(43, 58, 39, .18);
+  --alt-bg: #25321f; --alt-text: #e4dfcc; --alt-sub: #a9ad97; --alt-line: rgba(228, 223, 204, .18); --alt-surface: rgba(255, 255, 255, .05); --alt-heading: #f3ecd6;
+  --dark-bg: #182019; --dark-text: #d9d4c1;
+  --font-ja: "Zen Old Mincho", "Yu Mincho", "YuMincho", serif;
+  --hero-img: url(../images/bokeh-deep.jpg);
+  --photo-img: url(../images/leaf.jpg);
+  --bar-w: 3px; --track: .14em;
+}
+.site-header, .hero, .sec-access {
+  --bg: #25321f; --text: #e4dfcc; --text-sub: #a9ad97; --heading: #f3ecd6; --line: rgba(228, 223, 204, .18); --surface: rgba(255,255,255,.05);
+  background-color: var(--bg); color: var(--text);
+}
+[data-layout="2"] .hero { background: transparent; }
+[data-layout="2"] .hero-text { background: #25321f; }
+[data-layout="2"] .page-head-text { --bg: #25321f; --heading: #f3ecd6; }
+[data-layout="2"] .sec-access::before { opacity: .22; }
+[data-layout="3"] .sec-access { background-color: transparent; }
+.sec-alt .btn:hover, .sec-access .btn:hover { color: #25321f; }
+.brand-name, .hero-copy, .sec-head h2, .page-head h1 { font-weight: 500; }
+.contact-item { border-top-width: 1px; outline: 1px solid var(--line); outline-offset: -1px; }
+.sec-alt .contact-item .value { color: var(--alt-heading); }

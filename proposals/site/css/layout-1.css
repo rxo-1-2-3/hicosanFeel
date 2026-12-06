@@ -1,0 +1,70 @@
+/* ===== レイアウト1：名刺サイドバー =====
+   名刺の構図（左に金の縦線＋社名、右に斜めに切った写真）をそのままサイト全体の骨組みに。
+   PCでは左に固定の縦長サイドバー、各ページの冒頭は名刺と同じ「斜めの写真」。 */
+.sec-inner { max-width: 980px; margin: 0 auto; padding: clamp(80px, 11vw, 140px) var(--side); }
+.sec-head { position: relative; padding-left: 24px; margin-bottom: clamp(36px, 5vw, 56px); }
+.sec-head::before { content: ""; position: absolute; left: 0; top: .2em; bottom: .3em; width: var(--bar-w); background: var(--accent); }
+.sec-head .en { line-height: 1.6; }
+
+@media (min-width: 1024px) {
+  .site-header { position: fixed; left: 0; top: 0; bottom: 0; width: 280px; z-index: 100; display: flex; flex-direction: column; padding: 52px 40px 40px; background: var(--bg); border-right: 1px solid var(--line); }
+  .brand-name { font-size: 22px; }
+  .gnav { margin-top: 72px; }
+  .gnav li + li { margin-top: 6px; }
+  .gnav a { display: flex; flex-direction: column; padding: 10px 0 10px 18px; position: relative; color: var(--heading); line-height: 1.5; }
+  .gnav .ja { font-size: 15px; letter-spacing: .16em; }
+  .gnav .en { font-size: 12px; color: var(--text-sub); }
+  .gnav a::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .gnav a:hover::before, .gnav a[aria-current]::before { transform: none; }
+  .gnav a[aria-current] .en { color: var(--accent); }
+  .header-contact { margin-top: auto; font-size: 12px; color: var(--text-sub); line-height: 1.8; }
+  .header-contact a { display: block; font-family: var(--font-en); font-size: 22px; color: var(--heading); text-decoration: none; letter-spacing: .06em; }
+  .header-contact .en { color: var(--accent); }
+  .main, .site-footer { margin-left: 280px; }
+}
+
+/* トップの名刺風ヒーロー */
+.hero { position: relative; min-height: min(100vh, 860px); display: flex; align-items: center; overflow: hidden; }
+.hero-visual { position: absolute; top: 0; right: 0; bottom: 0; width: 46%; clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); }
+.hero-visual .hero-photo { animation: reveal 1.8s var(--ease) both; }
+.hero-photo { position: absolute; inset: 0; }
+.hero-text { position: relative; z-index: 1; padding: 120px var(--side) 120px clamp(32px, 7vw, 110px); animation: rise 1.4s .3s var(--ease) both; }
+.hero-en { font-family: var(--font-en); font-style: italic; color: var(--accent); font-size: 17px; letter-spacing: .16em; margin-bottom: 28px; }
+.hero-copy { color: var(--heading); font-weight: 500; font-size: clamp(26px, 3.1vw, 46px); line-height: 1.75; letter-spacing: .14em; }
+.hero-copy span { display: block; white-space: nowrap; }
+.hero-company { display: flex; align-items: center; gap: 14px; margin-top: 48px; color: var(--text-sub); letter-spacing: .2em; }
+.hero-company .brand-bar { height: 1.2em; }
+.hero-scroll { position: absolute; left: clamp(32px, 7vw, 110px); bottom: 28px; font-family: var(--font-en); font-size: 12px; letter-spacing: .3em; color: var(--text-sub); padding-left: 56px; }
+.hero-scroll::before { content: ""; position: absolute; left: 0; top: 50%; width: 44px; height: 1px; background: var(--accent); }
+@media (max-width: 767px) {
+  .hero { min-height: auto; flex-direction: column; align-items: stretch; }
+  .hero-visual { position: relative; width: 100%; height: 46vh; min-height: 280px; clip-path: polygon(0 0, 100% 0, 100% 72%, 0 100%); }
+  .hero-text { padding: 24px var(--side) 72px; }
+  .hero-copy { font-size: clamp(24px, 7vw, 30px); }
+  .hero-scroll { display: none; }
+}
+
+/* 下層ページの見出し：名刺の比率で斜め写真 */
+.page-head { position: relative; min-height: 360px; display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+.page-head-visual { position: absolute; top: 0; right: 0; bottom: 0; width: 40%; clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%); }
+.page-head-text { position: relative; padding: 80px var(--side) 72px clamp(32px, 7vw, 110px); max-width: 64%; }
+.page-head .en { color: var(--accent); font-style: italic; font-size: 17px; }
+.page-head h1 { color: var(--heading); font-weight: 500; font-size: clamp(28px, 3.4vw, 42px); letter-spacing: .2em; line-height: 1.5; padding-left: 22px; border-left: var(--bar-w) solid var(--accent); margin-top: 10px; }
+.page-lead { margin-top: 24px; color: var(--text-sub); }
+@media (max-width: 767px) {
+  .page-head { min-height: 260px; }
+  .page-head-visual { width: 38%; opacity: .9; }
+  .page-head-text { max-width: 70%; padding-left: var(--side); }
+}
+
+/* 事業：カード3列 */
+@media (min-width: 900px) {
+  .sec-business .biz-list, .sec-bizdetail .biz-list { grid-template-columns: repeat(3, 1fr); gap: 20px; border-top: 0; }
+  .sec-business .biz-item, .sec-bizdetail .biz-item { grid-template-columns: 1fr; gap: 10px; padding: 32px 28px 36px; background: var(--surface); border: 0; border-left: var(--bar-w) solid var(--accent); border-radius: var(--radius); }
+}
+
+/* アクセス帯：右に斜め写真 */
+.sec-access { overflow: hidden; }
+.sec-access::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 34%; background: var(--photo-img) center / cover; filter: var(--photo-filter); clip-path: polygon(40% 0, 100% 0, 100% 100%, 0 100%); }
+.sec-access .sec-inner { position: relative; z-index: 1; }
+@media (max-width: 767px) { .sec-access::after { width: 30%; opacity: .55; } }

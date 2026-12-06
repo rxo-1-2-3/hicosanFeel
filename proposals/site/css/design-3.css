@@ -1,0 +1,29 @@
+/* ===== デザイン3：白磁×ゴールド（余白と細線） =====
+   白を基調に、金は髪の毛ほどの細い線だけ。写真は彩度を落として上品に。
+   最も軽やかで洗練された、ミニマルな印象。 */
+:root {
+  --bg: #ffffff; --bg-alt: #f7f4ee; --surface: #faf8f4;
+  --text: #4d453d; --text-sub: #918679; --heading: #3d342b;
+  --accent: #b39459; --line: rgba(61, 52, 43, .12);
+  --dark-bg: #f2eee6; --dark-text: #5b5148;
+  --font-ja: "Noto Serif JP", "Yu Mincho", "YuMincho", serif;
+  --hero-img: url(../images/leaf.jpg);
+  --photo-img: url(../images/bokeh-green.jpg);
+  --photo-filter: saturate(.5) sepia(.18) brightness(1.06) contrast(.95);
+  --map-filter: grayscale(.9) contrast(.95) brightness(1.04);
+  --bar-w: 1px; --track: .24em;
+}
+body { font-weight: 300; letter-spacing: .1em; }
+.brand-name { font-weight: 400; letter-spacing: .3em; }
+.hero-copy, .sec-head h2, .page-head h1, .biz-item h3 { font-weight: 400; letter-spacing: .24em; }
+.brand-bar { width: 1px; height: 2.2em; }
+.btn { border-color: var(--accent); color: var(--heading); min-width: 240px; }
+.btn::after { background: var(--accent); }
+.btn:hover { background: transparent; color: var(--accent); }
+.contact-item { background: transparent; border: 1px solid var(--line); border-top: 1px solid var(--accent); }
+.biz-num, .sec-num { font-weight: 300; }
+.site-footer { border-top: 1px solid var(--line); }
+.footer-brand .brand-bar { background: var(--accent); }
+.sec-head::before { width: 1px !important; }
+[data-layout="1"] .hero-visual { box-shadow: none; }
+[data-layout="2"] .hero-text, [data-layout="2"] .page-head-text { box-shadow: none; outline: 1px solid var(--accent); outline-offset: -10px; }
