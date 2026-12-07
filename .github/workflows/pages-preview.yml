@@ -1,0 +1,64 @@
+# main と claude/project-thread-tl9rpj を 1 つの GitHub Pages サイトにまとめてデプロイする
+#   main                         -> https://<owner>.github.io/<repo>/
+#   claude/project-thread-tl9rpj -> https://<owner>.github.io/<repo>/tl9rpj/
+# Pages の公開元(Source)を「GitHub Actions」にしておく必要があります。
+name: Pages preview
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 * * * *" # tl9rpj ブランチの更新も 1 時間ごとに反映
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  PREVIEW_BRANCH: claude/project-thread-tl9rpj
+  PREVIEW_DIR: tl9rpj
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src-main
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PREVIEW_BRANCH }}
+          path: src-preview
+
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+          mkdir -p site/"$PREVIEW_DIR"
+          cp -a src-main/. site/
+          cp -a src-preview/. site/"$PREVIEW_DIR"/
+          rm -rf site/.git site/.github site/README.md site/"$PREVIEW_DIR"/{.git,.github,README.md}
+          # 所在地は非公開方針のため、地図の埋め込みと Google マップへのリンクを除去
+          find site -name '*.html' -print0 | xargs -0 sed -i -E '/maps\.google\.com\/maps|google\.com\/maps\//d'
+          touch site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
