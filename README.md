@@ -25,6 +25,7 @@ HTML と CSS（演出用に少しの JavaScript）だけでできた静的サイ
 - 配色は2パターン
   - 紺と金（ルート直下の各ページ）
   - 名刺イメージ版（`natural/` 以下の各ページ）: 生成り地、こげ茶の明朝、金の縦線、斜めに切った葉とボケの写真。`css/theme-natural.css` を `style.css` の後に読み込むだけで切り替わる。写真は `images/photo-leaf.jpg`, `images/photo-bokeh.jpg`
+  - 名刺イメージ版・静止版（`natural-static/` 以下の各ページ）: 名刺イメージ版と同じ見た目で、動き（ローディング、写真の拡大、カーソル演出、流れる文字、表示効果、文字アニメ）をすべて止めた版。`<html data-static>` を付けたページは `js/site.js`・`js/motion.js` が動きを出さず、`css/style.css` 末尾の規則でアニメーションと遷移を止める。
 - 演出（`css/motion.css`, `js/motion.js`）
   - ローディング: ロゴの下の進み具合バーの上を小鳥が歩き、途中で2回立ち止まってつつき、足跡を残す。Loading... と ％ 表示
   - 背景: 紺と金の光がゆらぐアニメーションSVG（`images/hero-motion-1.svg`）

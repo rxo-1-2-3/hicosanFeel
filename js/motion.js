@@ -15,12 +15,13 @@
     hero:   q.get('hero')   || '1',      // 1 | 2 | 0（止まった絵）
     cursor: q.get('cursor') || 'foot'    // foot | spark | none
   };
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // <html data-static> の静止版、または「動きを減らす」設定のときは動きを出さない
+  var reduce = document.documentElement.hasAttribute('data-static') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* 背景の動き */
   var hero = document.querySelector('.mv-frame, .hero');
-  if (hero && cfg.hero !== '0') hero.classList.add('motion-' + cfg.hero);
+  if (hero && cfg.hero !== '0' && !reduce) hero.classList.add('motion-' + cfg.hero);
 
   /* ローディング（同じタブでは最初の1回だけ。動きを減らす設定なら出さない） */
   /* 鳥の種類（どれも右向き。足先は y=45 で地面に着く） */

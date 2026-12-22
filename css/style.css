@@ -436,3 +436,13 @@ a:hover .arr { transform: translateX(4px); }
   .hub-card { min-height: 0; }
   .sib { padding-bottom: 72px; }
 }
+
+/* ===== 静止版（<html data-static>）: 動きをすべて止める ===== */
+html[data-static] { scroll-behavior: auto; }
+html[data-static] *, html[data-static] *::before, html[data-static] *::after { animation: none !important; transition: none !important; }
+html[data-static] .reveal, html[data-static] .split .ch, html[data-static] .mv-ttl .in, html[data-static] .mv-txt .in { opacity: 1 !important; transform: none !important; }
+html[data-static] a:hover .roll-in, html[data-static] a:focus-visible .roll-in, html[data-static] a:hover .arr { transform: none; }
+html[data-static] .hub-card:hover { transform: none; }
+html[data-static] .mv-scroll .bar span { top: 0; height: 100%; opacity: .6; }
+html[data-static] .stalker, html[data-static] .loader, html[data-static] .trail, html[data-static] .trail-canvas { display: none !important; }
+html[data-static] .mq-track { transform: translateX(-4%); }

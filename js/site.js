@@ -1,7 +1,8 @@
 /* 株式会社Feel サイト共通の動き */
 (function () {
   var doc = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // <html data-static> の静止版、または「動きを減らす」設定のときは動きを出さない
+  var reduce = document.documentElement.hasAttribute('data-static') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   doc.classList.add('js');
 
