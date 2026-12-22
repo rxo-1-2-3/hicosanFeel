@@ -465,3 +465,14 @@ html[data-static] .hub-card:hover { transform: none; }
 html[data-static] .mv-scroll .bar span { top: 0; height: 100%; opacity: .6; }
 html[data-static] .stalker, html[data-static] .loader, html[data-static] .trail, html[data-static] .trail-canvas { display: none !important; }
 html[data-static] .mq-track { transform: translateX(-4%); }
+/* 静止版: トップのメインビジュアルを下層ページの見出しと同じ高さの帯（ヘッダー風）にする */
+html[data-static] .mv { height: auto; min-height: 0; }
+html[data-static] .mv-frame { height: auto; padding: clamp(150px, 20vw, 230px) clamp(28px, 7vw, 110px) clamp(64px, 8vw, 100px); }
+html[data-static] .mv-head { position: relative; left: auto; right: auto; bottom: auto; }
+html[data-static] .mv-scroll, html[data-static] .mv-vertical { display: none; }
+html[data-static] .mv-ttl { font-size: clamp(26px, 3.2vw, 46px); white-space: nowrap; }
+@media (max-width: 820px) {
+  html[data-static] .mv-head { top: auto; left: auto; max-width: 64%; }
+  html[data-static] .mv-ttl { font-size: clamp(16px, 4.6vw, 28px); letter-spacing: .06em; }
+  html[data-static] .mv-bg { top: 0; width: 34%; height: 100%; clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); }
+}
